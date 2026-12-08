@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "image-resizer",
+  "name": "Image Resizer",
+  "category": "Image Tools",
+  "description": "Resize images online with custom dimensions, aspect ratio control and high-quality image export.",
+  "version": "1.0.0",
+  "toolType": "non-ai",
+  "aiRequired": false,
+  "entrypoint": "index.html",
+  "buildDir": "dist",
+  "runtime": {
+    "execution": "browser-client",
+    "requiresExternalUpload": false,
+    "usesWebWorker": true
+  },
+  "sandbox": {
+    "mode": "iframe",
+    "requiresSameOrigin": false,
+    "recommendedSandbox": [
+      "allow-scripts",
+      "allow-downloads",
+      "allow-forms"
+    ],
+    "avoidSandboxFlags": [
+      "allow-same-origin",
+      "allow-top-navigation"
+    ]
+  },
+  "authentication": {
+    "mode": "host-delegated",
+    "identitySource": "netronomic-firebase-uid",
+    "standaloneLoginDisabled": true
+  },
+  "tokens": {
+    "tokenRequired": "admin-configurable",
+    "usesPerToken": "admin-configurable",
+    "defaultPolicy": {
+      "tokensPerSuccessfulOperation": 1,
+      "usesPerToken": 1,
+      "deductOnFailure": false
+    },
+    "enforcement": "server-side-required"
+  },
+  "integration": {
+    "protocol": "netronomic-postmessage-v1",
+    "events": {
+      "outboundToHost": [
+        "NETRONOMIC_TOOL_READY",
+        "NETRONOMIC_AUTHORIZE_EXECUTION",
+        "NETRONOMIC_COMMIT_EXECUTION",
+        "NETRONOMIC_ABORT_EXECUTION"
+      ],
+      "inboundFromHost": [
+        "NETRONOMIC_HOST_INIT",
+        "NETRONOMIC_AUTHORIZATION_RESULT",
+        "NETRONOMIC_COMMIT_RESULT"
+      ]
+    },
+    "requiredBackendEndpoints": [
+      "POST /api/tools/image-resizer/authorize",
+      "POST /api/tools/image-resizer/commit",
+      "POST /api/tools/image-resizer/abort"
+    ]
+  }
+}

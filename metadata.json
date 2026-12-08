@@ -1,0 +1,6 @@
+{
+  "name": "Image Resizer",
+  "description": "Resize images online with custom dimensions, aspect ratio control and high-quality image export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
